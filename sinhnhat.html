@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Chúc mừng sinh nhật Khánh Huyền 🎉</title>
+<style>
+  /* reset + layout */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: 'Segoe UI', Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.06), rgba(0,0,0,0.45));
+    overflow:hidden;
+    color:#fff;
+  }
+
+  /* full-screen card */
+  .stage{
+    position:relative;
+    width:100%;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+
+  /* background image with blur & overlay */
+  .bg{
+    position:absolute; inset:0;
+    background-size:cover;
+    background-position:center;
+    filter: blur(6px) saturate(1.05);
+    transform:scale(1.03);
+    z-index:0;
+  }
+  .overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.6));
+    z-index:1;
+  }
+
+  /* main card */
+  .card{
+    position:relative;
+    z-index:5;
+    width:min(980px,96%);
+    padding:30px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    backdrop-filter: blur(6px) saturate(1.1);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  h1{
+    font-size: clamp(24px, 4.2vw, 48px);
+    letter-spacing:1px;
+    margin-bottom:12px;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.6);
+  }
+
+  /* glowing typewriter text */
+  .wish{
+    font-weight:700;
+    font-size: clamp(20px,3.2vw,36px);
+    line-height:1.15;
+    margin-bottom:20px;
+    color: #fff;
+  }
+  .typewrap{
+    display:inline-block;
+    position:relative;
+    padding-right:8px;
+  }
+  .cursor{
+    display:inline-block;
+    width:3px;
+    height:1.05em;
+    background:linear-gradient(180deg,#fff,#ffd7f0);
+    margin-left:6px;
+    vertical-align:middle;
+    animation: blink 700ms steps(1) infinite;
+    border-radius:2px;
+    box-shadow:0 0 12px rgba(255,200,255,0.6);
+  }
+  @keyframes blink{50%{opacity:0}}
+
+  /* cake SVG container */
+  .cake{
+    margin: 18px auto 10px;
+    width:140px; height:140px;
+    filter: drop-shadow(0 12px 30px rgba(0,0,0,0.45));
+  }
+  /* cake blink/flame */
+  .flame{ transform-origin:center bottom; animation: flame 1s infinite ease-in-out; }
+  @keyframes flame{0%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(1.05)}100%{transform:translateY(0) scaleY(1)}}
+
+  /* sparkles */
+  .sparkles{
+    position:absolute; inset:0; z-index:6; pointer-events:none;
+  }
+  .spark{
+    position:absolute;
+    width:6px;height:6px;border-radius:50%;
+    opacity:0;
+    transform:translate(-50%,-50%) scale(0.6);
+    box-shadow:0 0 10px rgba(255,255,255,0.9);
+    animation: sparkle 2200ms ease-in-out infinite;
+  }
+  @keyframes sparkle{
+    0%{opacity:0; transform:translate(-50%,-50%) scale(0.3)}
+    30%{opacity:1; transform:translate(-50%,-50%) scale(1.05)}
+    70%{opacity:0.6; transform:translate(-50%,-50%) scale(0.9)}
+    100%{opacity:0; transform:translate(-50%,-50%) scale(0.6)}
+  }
+
+  /* confetti canvas sits behind card */
+  #confettiCanvas{ position:absolute; inset:0; z-index:3; pointer-events:none; }
+
+  /* Play music button & controls */
+  .controls{
+    margin-top:14px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn{
+    background: linear-gradient(180deg, #ff9ad6, #ff67b0);
+    border:none;
+    color:#fff;
+    padding:10px 16px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow: 0 8px 20px rgba(255,105,170,0.2);
+  }
+  .btn.secondary{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.12);
+    color:#fff;
+  }
+
+  /* footer small text */
+  .small{ font-size:13px; color:rgba(255,255,255,0.75); margin-top:10px; }
+
+  /* balloons */
+  .balloon{
+    position:absolute;
+    bottom:-10%;
+    z-index:2;
+    opacity:0.95;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{transform: translateY(0)}
+    100%{transform: translateY(-140vh)}
+  }
+
+  /* responsive spacing */
+  @media (max-width:560px){
+    .card{ padding:18px; border-radius:14px }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <!-- Replace the URL below with your chosen background image path or URL -->
+    <div class="bg" id="bg" style="background-image: url('https://images.unsplash.com/photo-1531058020387-3be344556be6?q=80&w=1920&auto=format&fit=crop');"></div>
+    <div class="overlay"></div>
+
+    <!-- confetti canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- sparkles layer -->
+    <div class="sparkles" id="sparkles"></div>
+
+    <!-- balloons (decorative) -->
+    <svg class="balloon" style="left:8%; animation-duration:20s; transform:scale(1.02)" width="76" height="120" viewBox="0 0 64 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="36" rx="22" ry="28" fill="#ff9ad6" opacity="0.95"/>
+      <path d="M32 64 L30 88" stroke="#fff" stroke-opacity="0.8" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="balloon" style="left:70%; animation-duration:22s; transform:scale(1.1)" width="86" height="140" viewBox="0 0 64 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="36" rx="24" ry="30" fill="#8ad6ff" opacity="0.98"/>
+      <path d="M32 66 L34 92" stroke="#fff" stroke-opacity="0.8" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="balloon" style="left:50%; animation-duration:24s; transform:scale(0.95)" width="64" height="120" viewBox="0 0 64 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="36" rx="20" ry="26" fill="#ffd67a" opacity="0.95"/>
+      <path d="M32 64 L32 88" stroke="#fff" stroke-opacity="0.8" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- main card -->
+    <div class="card" role="main" aria-label="Chúc mừng sinh nhật">
+      <h1>🎀 Happy Birthday Khanh Huyen 🎀</h1>
+
+      <!-- cake SVG -->
+      <div class="cake" aria-hidden="true">
+        <!-- simple cute cake -->
+        <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#fff2fb"/>
+              <stop offset="1" stop-color="#ffd0f0"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(10,8)">
+            <rect x="6" y="48" width="96" height="36" rx="8" fill="#fff" stroke="#ffd6f0" stroke-width="2"/>
+            <rect x="10" y="24" width="88" height="30" rx="8" fill="#ffeff9" stroke="#ffc1e8" stroke-width="2"/>
+            <g class="flame">
+              <ellipse cx="60" cy="16" rx="6" ry="10" fill="#fff9b2" />
+              <path d="M60 6 C57 10, 63 10, 60 16 C57 22, 63 22, 60 28" fill="#ffb86b" opacity="0.95"/>
+            </g>
+            <!-- candles decorative -->
+            <rect x="48" y="6" width="4" height="18" rx="1" fill="#ff9ad6"/>
+            <rect x="68" y="6" width="4" height="18" rx="1" fill="#8ad6ff"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- the big wish text with typewriter -->
+      <div class="wish">
+        <div class="typewrap" id="typewrap" aria-live="polite"></div><span class="cursor" id="cursor"></span>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="playBtn" title="Phát nhạc">▶ Phát nhạc nền</button>
+        <button class="btn secondary" id="bgChange">Thay ảnh nền</button>
+        <button class="btn secondary" id="shareBtn">Sao chép liên kết (chỉ HTML)</button>
+      </div>
+
+      <div class="small">Ghi chú: nếu trình duyệt chặn nhạc, hãy nhấn nút "Phát nhạc". Lưu file và gửi/đăng lên web để chia sẻ.</div>
+    </div>
+
+    <!-- audio (replace src with your mp3 if muốn) -->
+    <audio id="bgMusic" loop preload="auto" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_0d6b4f4bd6.mp3?filename=happy-upbeat-ambient-111443.mp3"></audio>
+  </div>
+
+<script>
+/* ========== Typewriter text ========== */
+const text = "Chúc mừng sinh nhật Khánh Huyền 20 tuổi luôn xinh đẹp và tràn ngập niềm vui 🎉";
+const typewrap = document.getElementById('typewrap');
+const cursor = document.getElementById('cursor');
+let i = 0;
+function typeStep(){
+  if(i <= text.length){
+    typewrap.textContent = text.slice(0, i);
+    i++;
+    // variable speed for natural feel
+    setTimeout(typeStep, 60 + Math.random()*80);
+  } else {
+    // after complete, pause, then sparkle animation speed change
+    cursor.style.opacity = '0';
+  }
+}
+setTimeout(typeStep, 700);
+
+/* ========== Sparkles random placement ========== */
+const sparkles = document.getElementById('sparkles');
+function makeSparkles(n=12){
+  for(let k=0;k<n;k++){
+    const s = document.createElement('div');
+    s.className = 'spark';
+    // random positions across card area
+    const left = Math.random()*100;
+    const top = Math.random()*80 + 8;
+    s.style.left = left + '%';
+    s.style.top = top + '%';
+    s.style.animationDelay = (Math.random()*2000) + 'ms';
+    s.style.width = (4 + Math.random()*8) + 'px';
+    s.style.height = s.style.width;
+    s.style.boxShadow = `0 0 ${6+Math.random()*16}px rgba(255,255,255,${0.6+Math.random()*0.4})`;
+    sparkles.appendChild(s);
+  }
+}
+makeSparkles(18);
+
+/* ========== Confetti simple implementation ========== */
+const canvas = document.getElementById('confettiCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, confettiPieces = [];
+
+function resizeCanvas(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function rand(min,max){ return Math.random()*(max-min)+min; }
+
+function createConfetti(count=80){
+  confettiPieces = [];
+  for(let i=0;i<count;i++){
+    confettiPieces.push({
+      x: rand(0,W),
+      y: rand(-H,0),
+      r: rand(6,12),
+      d: rand(10,30),
+      tilt: rand(-10,10),
+      color: ['#ff9ad6','#8ad6ff','#ffd67a','#9dffb3'][Math.floor(Math.random()*4)],
+      speed: rand(1,3),
+      rot: rand(0,360)
+    });
+  }
+}
+createConfetti();
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  confettiPieces.forEach(p=>{
+    ctx.beginPath();
+    ctx.fillStyle = p.color;
+    // draw small rectangle rotated (tilted confetti)
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rot * Math.PI/180);
+    ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*0.6);
+    ctx.restore();
+
+    p.x += Math.sin(p.d) * 0.5;
+    p.y += p.speed;
+    p.rot += p.speed*2;
+    if(p.y > H + 20){
+      p.x = rand(0,W);
+      p.y = rand(-100, -10);
+      p.speed = rand(1,3);
+    }
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ========== Balloon animation randomizer ========== */
+document.querySelectorAll('.balloon').forEach((el, idx)=>{
+  el.style.left = (6 + idx*30 + Math.random()*12) + '%';
+  el.style.animationDuration = (18 + Math.random()*12) + 's';
+  el.style.opacity = 0.95 - Math.random()*0.2;
+});
+
+/* ========== Music controls & autoplay handling ========== */
+const music = document.getElementById('bgMusic');
+const playBtn = document.getElementById('playBtn');
+let isPlaying = false;
+playBtn.addEventListener('click', async ()=>{
+  try{
+    if(!isPlaying){
+      await music.play();
+      isPlaying = true;
+      playBtn.textContent = '⏸ Dừng nhạc';
+      // kick confetti a bit when music starts
+      createConfetti(120);
+      setTimeout(()=>createConfetti(80), 4000);
+    } else {
+      music.pause();
+      isPlaying = false;
+      playBtn.textContent = '▶ Phát nhạc nền';
+    }
+  }catch(e){
+    alert('Trình duyệt chặn tự động phát nhạc. Vui lòng nhấn nút Play để cho phép âm thanh.');
+  }
+});
+
+/* ========== Background change prompt (simple) ========== */
+document.getElementById('bgChange').addEventListener('click', ()=>{
+  const url = prompt('Dán URL ảnh nền mới (hoặc đường dẫn file):', '');
+  if(url) document.getElementById('bg').style.backgroundImage = `url('${url}')`;
+});
+
+/* ========== "share" button copies the HTML file name hint ========== */
+document.getElementById('shareBtn').addEventListener('click', ()=>{
+  const textToCopy = 'Lưu file HTML này và chia sẻ file hoặc upload lên web để người khác xem.';
+  navigator.clipboard?.writeText(textToCopy).then(()=> {
+    alert('Đã sao chép hướng dẫn chia sẻ vào clipboard.'); 
+  }).catch(()=> alert('Không thể sao chép — bạn có thể lưu file HTML và gửi qua tin nhắn/email.'));
+});
+
+/* small accessibility: allow pressing space to toggle music when the card is focused */
+document.addEventListener('keydown', (e)=>{
+  if(e.code === 'Space' && document.activeElement === document.body){
+    e.preventDefault();
+    playBtn.click();
+  }
+});
+</script>
+</body>
+</html>
+
+
